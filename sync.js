@@ -22,9 +22,9 @@
     payload.reason = toDa(payload.reason);
     // Foto ("Andet" og misuse-stationen): send som ren base64 + filnavn, så flowet kan lægge det som vedhæftning på rækken
     payload.comment = payload.comment || '';
-    if (payload.photo && payload.photo.startsWith('data:')) {
+        if (payload.photo) {
       payload.photoName = payload.photoName || ('andet-' + record.ts + '.jpg'); // misuse-stationen sætter selv et filnavn
-      payload.photo = payload.photo.split(',')[1];
+      if (payload.photo.startsWith('data:')) payload.photo = payload.photo.split(',')[1]; // "Andet" gemmer med data:-start, misuse uden
     } else { payload.photo = ''; payload.photoName = ''; }
     // SEND_ANTAL_FELT: true → ét kald med feltet 'quantity' (kræver kolonnen Antal i listen og en tilpasning af flowet). Ellers sendes n ens rækker.
     if (cfg.SEND_ANTAL_FELT === true) payload.quantity = n;
