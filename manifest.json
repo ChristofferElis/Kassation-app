@@ -1,6 +1,6 @@
 {
-  "name": "Kassationsregistrering",
-  "short_name": "Kassation",
+  "name": "TextileLog",
+  "short_name": "TexLog",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
